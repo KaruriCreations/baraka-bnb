@@ -122,7 +122,7 @@
 <body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
 
     <nav class="fixed top-0 w-full z-50 glass-nav border-b border-surface-variant">
-        <div class="flex justify-between items-center px-12 py-4 w-full max-w-screen-2xl mx-auto">
+        <div class="flex justify-between items-center px-4 md:px-12 py-3 md:py-4 w-full max-w-screen-2xl mx-auto">
             <div class="text-xl font-bold tracking-tight text-primary font-headline flex items-center gap-2">
                 <span class="material-symbols-outlined text-2xl">home_work</span>
                 BARAKA AirBnB
@@ -155,13 +155,13 @@
 
     <main>
         <!-- HERO SECTION -->
-        <section id="home" class="relative h-[870px] flex items-center justify-center overflow-hidden">
+        <section id="home" class="relative h-[600px] md:h-[870px] flex items-center justify-center overflow-hidden">
             <div class="absolute inset-0 z-0">
                 <img alt="Baraka Haven Hero" class="w-full h-full object-cover" src="assets/media__1773863499918.jpg"
                     onerror="this.src='https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2000&auto=format&fit=crop';" />
                 <div class="absolute inset-0 bg-primary/30"></div>
             </div>
-            <div class="relative z-10 text-center px-6 max-w-4xl glass-card p-12 rounded-2xl">
+            <div class="relative z-10 text-center px-4 md:px-6 max-w-4xl glass-card p-6 md:p-12 rounded-2xl mx-4">
                 <div class="flex items-center justify-center gap-1 text-yellow-500 mb-4">
                     <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
                     <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
@@ -192,7 +192,7 @@
         </section>
 
         <!-- PROPERTIES SECTION -->
-        <section id="properties" class="py-24 px-12 max-w-screen-xl mx-auto">
+        <section id="properties" class="py-16 md:py-24 px-4 md:px-12 max-w-screen-xl mx-auto">
             <div class="text-center mb-16">
                 <span class="text-primary font-bold tracking-[0.2em] uppercase text-xs block mb-4">Our Locations</span>
                 <h2 class="font-headline text-3xl md:text-4xl font-bold mb-4 text-on-surface">Discover Our Distinct
@@ -279,7 +279,7 @@
         </section>
 
         <!-- AMENITIES SECTION -->
-        <section id="amenities" class="py-24 px-12 max-w-screen-xl mx-auto bg-surface-container-low rounded-3xl">
+        <section id="amenities" class="py-16 md:py-24 px-4 md:px-12 max-w-screen-xl mx-auto bg-surface-container-low rounded-3xl">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
                 <div>
                     <span class="text-primary font-bold tracking-[0.2em] uppercase text-xs block mb-4">Curated
@@ -339,11 +339,11 @@
                 </div>
                 <div class="relative grid grid-cols-6 gap-4">
                     <div class="col-span-6 rounded-xl overflow-hidden shadow-lg border border-surface-variant">
-                        <img alt="Interior Space" class="w-full h-96 object-cover" src="assets/urban-4.jpg"
+                        <img alt="Interior Space" class="w-full h-56 md:h-96 object-cover" src="assets/urban-4.jpg"
                             onerror="this.src='https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=800&auto=format&fit=crop';" />
                     </div>
-                    <div class="col-span-3 -mt-16 ml-8 rounded-xl overflow-hidden shadow-xl border-4 border-background">
-                        <img alt="Comfort Detail" class="w-full h-48 object-cover" src="assets/media__1773863499796.jpg"
+                    <div class="col-span-4 md:col-span-3 -mt-10 md:-mt-16 ml-4 md:ml-8 rounded-xl overflow-hidden shadow-xl border-4 border-background">
+                        <img alt="Comfort Detail" class="w-full h-32 md:h-48 object-cover" src="assets/media__1773863499796.jpg"
                             onerror="this.src='https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=800&auto=format&fit=crop';" />
                     </div>
                 </div>
@@ -351,8 +351,8 @@
         </section>
 
         <!-- ACTIVITIES SECTION (Tripadvisor Request) -->
-        <section id="activities" class="py-24 px-12 max-w-screen-xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+        <section id="activities" class="py-16 md:py-24 px-4 md:px-12 max-w-screen-xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 mb-8 md:mb-12">
                 <div>
                     <span class="text-primary font-bold tracking-[0.2em] uppercase text-xs block mb-2">Location
                         Logistics</span>
@@ -368,209 +368,209 @@
                 </div>
             </div>
             <div
-                class="list-view-container pr-4 border border-surface-variant rounded-xl bg-white shadow-sm overflow-hidden glass-card">
+                class="list-view-container pr-0 md:pr-4 border border-surface-variant rounded-xl bg-white shadow-sm overflow-hidden glass-card">
                 <div class="divide-y divide-surface-variant">
 
                     <!-- Activity 1 -->
-                    <div class="flex items-start gap-6 p-6 hover:bg-surface-container-low transition-colors group">
-                        <div class="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
+                    <div class="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-4 sm:gap-6 p-4 sm:p-6 hover:bg-surface-container-low transition-colors group">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
                             <img alt="White Water Rafting" class="w-full h-full object-cover"
                                 src="assets/savage wilderness.png" />
                         </div>
-                        <div class="flex-grow">
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-headline text-lg font-bold text-on-surface">Savage Wilderness Rafting
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-1 sm:gap-2 mb-2">
+                                <h3 class="font-headline text-base sm:text-lg font-bold text-on-surface">Savage Wilderness Rafting
                                 </h3>
                                 <span
-                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter">15
+                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter whitespace-nowrap">15
                                     Min Drive</span>
                             </div>
-                            <ul class="space-y-1 text-sm text-secondary">
+                            <ul class="space-y-1 text-sm text-secondary inline-block text-left">
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Exhilarating white water rafting
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Exhilarating white water rafting
                                 </li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Zip-lining over the Tana River
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Zip-lining over the Tana River
                                 </li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Kayaking & archery options</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Kayaking & archery options</li>
                             </ul>
                         </div>
                         <button
-                            class="p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
+                            class="hidden sm:block p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
                             <span class="material-symbols-outlined">sailing</span>
                         </button>
                     </div>
 
                     <!-- Activity 2 -->
-                    <div class="flex items-start gap-6 p-6 hover:bg-surface-container-low transition-colors group">
-                        <div class="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
+                    <div class="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-4 sm:gap-6 p-4 sm:p-6 hover:bg-surface-container-low transition-colors group">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
                             <img alt="Rapids Camp" class="w-full h-full object-cover"
                                 src="assets/rapid camps sagana.png" />
                         </div>
-                        <div class="flex-grow">
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-headline text-lg font-bold text-on-surface">Rapids Camp Sagana</h3>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-1 sm:gap-2 mb-2">
+                                <h3 class="font-headline text-base sm:text-lg font-bold text-on-surface">Rapids Camp Sagana</h3>
                                 <span
-                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter">12
+                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter whitespace-nowrap">12
                                     Min Drive</span>
                             </div>
-                            <ul class="space-y-1 text-sm text-secondary">
+                            <ul class="space-y-1 text-sm text-secondary inline-block text-left">
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Scenic river waterfalls</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Scenic river waterfalls</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Picnic grounds and camping</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Picnic grounds and camping</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Team-building challenges</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Team-building challenges</li>
                             </ul>
                         </div>
                         <button
-                            class="p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
+                            class="hidden sm:block p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
                             <span class="material-symbols-outlined">waterfall_chart</span>
                         </button>
                     </div>
 
                     <!-- Activity 3 -->
-                    <div class="flex items-start gap-6 p-6 hover:bg-surface-container-low transition-colors group">
-                        <div class="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
+                    <div class="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-4 sm:gap-6 p-4 sm:p-6 hover:bg-surface-container-low transition-colors group">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
                             <img alt="Jangwani Camp" class="w-full h-full object-cover"
                                 src="assets/jangwani camp sagana.png" />
                         </div>
-                        <div class="flex-grow">
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-headline text-lg font-bold text-on-surface">Jangwani Camp Experience
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-1 sm:gap-2 mb-2">
+                                <h3 class="font-headline text-base sm:text-lg font-bold text-on-surface">Jangwani Camp Experience
                                 </h3>
                                 <span
-                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter">20
+                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter whitespace-nowrap">20
                                     Min Drive</span>
                             </div>
-                            <ul class="space-y-1 text-sm text-secondary">
+                            <ul class="space-y-1 text-sm text-secondary inline-block text-left">
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Iconic serene camping spots</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Iconic serene camping spots</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Nature walks and trekking</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Nature walks and trekking</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Riverside views and relaxation
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Riverside views and relaxation
                                 </li>
                             </ul>
                         </div>
                         <button
-                            class="p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
+                            class="hidden sm:block p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
                             <span class="material-symbols-outlined">forest</span>
                         </button>
                     </div>
 
                     <!-- Activity 4 -->
-                    <div class="flex items-start gap-6 p-6 hover:bg-surface-container-low transition-colors group">
-                        <div class="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
+                    <div class="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-4 sm:gap-6 p-4 sm:p-6 hover:bg-surface-container-low transition-colors group">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
                             <img alt="Dining" class="w-full h-full object-cover" src="assets/local dining sagana.png" />
                         </div>
-                        <div class="flex-grow">
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-headline text-lg font-bold text-on-surface">Local Dining & Culture</h3>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-1 sm:gap-2 mb-2">
+                                <h3 class="font-headline text-base sm:text-lg font-bold text-on-surface">Local Dining & Culture</h3>
                                 <span
-                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter">0-10
+                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter whitespace-nowrap">0-10
                                     Min</span>
                             </div>
-                            <ul class="space-y-1 text-sm text-secondary">
+                            <ul class="space-y-1 text-sm text-secondary inline-block text-left">
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Gourmet fusion restaurants</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Gourmet fusion restaurants</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Supermarkets (Magunas) nearby
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Supermarkets (Magunas) nearby
                                 </li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Coffee shops and artisans</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Coffee shops and artisans</li>
                             </ul>
                         </div>
                         <button
-                            class="p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
+                            class="hidden sm:block p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
                             <span class="material-symbols-outlined">restaurant</span>
                         </button>
                     </div>
 
                     <!-- Activity 5 -->
-                    <div class="flex items-start gap-6 p-6 hover:bg-surface-container-low transition-colors group">
-                        <div class="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
+                    <div class="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-4 sm:gap-6 p-4 sm:p-6 hover:bg-surface-container-low transition-colors group">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
                             <img alt="Clubs & Nightlife" class="w-full h-full object-cover" src="assets/clubs.png"
                                 onerror="this.src='https://images.unsplash.com/photo-1566737236500-c8ac43014a67?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'" />
                         </div>
-                        <div class="flex-grow">
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-headline text-lg font-bold text-on-surface">Nightlife & Clubs</h3>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-1 sm:gap-2 mb-2">
+                                <h3 class="font-headline text-base sm:text-lg font-bold text-on-surface">Nightlife & Clubs</h3>
                                 <span
-                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter">5-15
+                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter whitespace-nowrap">5-15
                                     Min</span>
                             </div>
-                            <ul class="space-y-1 text-sm text-secondary">
+                            <ul class="space-y-1 text-sm text-secondary inline-block text-left">
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Vibrant local entertainment</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Vibrant local entertainment</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Live music and events</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Live music and events</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Great spots to grab a drink</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Great spots to grab a drink</li>
                             </ul>
                         </div>
                         <button
-                            class="p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
+                            class="hidden sm:block p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
                             <span class="material-symbols-outlined">nightlife</span>
                         </button>
                     </div>
 
                     <!-- Activity 6 -->
-                    <div class="flex items-start gap-6 p-6 hover:bg-surface-container-low transition-colors group">
-                        <div class="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
+                    <div class="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-4 sm:gap-6 p-4 sm:p-6 hover:bg-surface-container-low transition-colors group">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
                             <img alt="Eateries" class="w-full h-full object-cover" src="assets/eateries.png"
                                 onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'" />
                         </div>
-                        <div class="flex-grow">
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-headline text-lg font-bold text-on-surface">Local Eateries</h3>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-1 sm:gap-2 mb-2">
+                                <h3 class="font-headline text-base sm:text-lg font-bold text-on-surface">Local Eateries</h3>
                                 <span
-                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter">5-10
+                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter whitespace-nowrap">5-10
                                     Min</span>
                             </div>
-                            <ul class="space-y-1 text-sm text-secondary">
+                            <ul class="space-y-1 text-sm text-secondary inline-block text-left">
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Authentic Kenyan cuisine</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Authentic Kenyan cuisine</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Casual dining atmospheres</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Casual dining atmospheres</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Local street food spots</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Local street food spots</li>
                             </ul>
                         </div>
                         <button
-                            class="p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
+                            class="hidden sm:block p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
                             <span class="material-symbols-outlined">local_dining</span>
                         </button>
                     </div>
 
                     <!-- Activity 7 -->
-                    <div class="flex items-start gap-6 p-6 hover:bg-surface-container-low transition-colors group">
-                        <div class="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
+                    <div class="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-4 sm:gap-6 p-4 sm:p-6 hover:bg-surface-container-low transition-colors group">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-lg overflow-hidden border border-surface-variant">
                             <img alt="Nokras Riverine" class="w-full h-full object-cover" src="assets/nokras.png"
                                 onerror="this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'" />
                         </div>
-                        <div class="flex-grow">
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-headline text-lg font-bold text-on-surface">Nokras Riverine Hotel & Spa
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-1 sm:gap-2 mb-2">
+                                <h3 class="font-headline text-base sm:text-lg font-bold text-on-surface">Nokras Riverine Hotel & Spa
                                 </h3>
                                 <span
-                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter">15
+                                    class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded uppercase tracking-tighter whitespace-nowrap">15
                                     Min</span>
                             </div>
-                            <ul class="space-y-1 text-sm text-secondary">
+                            <ul class="space-y-1 text-sm text-secondary inline-block text-left">
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Luxury spa and wellness
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Luxury spa and wellness
                                     treatments</li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Riverside dining and relaxation
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Riverside dining and relaxation
                                 </li>
                                 <li class="flex items-center gap-2"><span
-                                        class="w-1 h-1 rounded-full bg-primary"></span>Swimming pools and leisure</li>
+                                        class="w-1 h-1 rounded-full bg-primary flex-shrink-0"></span>Swimming pools and leisure</li>
                             </ul>
                         </div>
                         <button
-                            class="p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
+                            class="hidden sm:block p-2 rounded-lg text-primary hover:bg-primary hover:text-on-primary border border-primary/20 transition-all self-center">
                             <span class="material-symbols-outlined">spa</span>
                         </button>
                     </div>
@@ -587,7 +587,7 @@
         </section>
 
         <!-- REVIEWS SECTION -->
-        <section id="reviews" class="py-24 px-6 max-w-screen-xl mx-auto bg-primary/5 rounded-3xl mb-12">
+        <section id="reviews" class="py-16 md:py-24 px-4 md:px-6 max-w-screen-xl mx-auto bg-primary/5 rounded-3xl mb-12">
             <h2 class="font-headline text-3xl font-bold text-center mb-16 text-on-surface">Guest Reviews</h2>
             <div class="relative max-w-full group">
                 <button id="scroll-prev-btn"
@@ -913,9 +913,9 @@
         </section>
 
         <!-- BOOKING / CONTACT SECTION -->
-        <section id="book" class="py-12 px-6 max-w-screen-xl mx-auto mb-24">
+        <section id="book" class="py-12 px-4 md:px-6 max-w-screen-xl mx-auto mb-24">
             <div
-                class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white/50 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-surface-variant shadow-xl">
+                class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 bg-white/50 backdrop-blur-md rounded-3xl p-5 md:p-12 border border-surface-variant shadow-xl">
                 <div>
                     <span
                         class="text-primary font-bold tracking-[0.2em] uppercase text-xs block mb-2">Reservation</span>
@@ -991,11 +991,12 @@
                 </div>
             </div>
         </section>
-
+        <!-- Spacer for mobile bottom nav -->
+        <div class="h-24 md:hidden"></div>
     </main>
 
     <footer class="bg-surface-container-high border-t border-surface-variant w-full">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-16 max-w-screen-2xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 px-4 md:px-12 py-10 md:py-16 max-w-screen-2xl mx-auto">
             <div class="md:col-span-2">
                 <div class="flex items-center gap-6 mb-8">
                     <div
@@ -1038,7 +1039,7 @@
             </div>
         </div>
         <div
-            class="px-12 py-8 border-t border-surface-variant/50 text-center md:text-left max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            class="px-4 md:px-12 py-6 md:py-8 border-t border-surface-variant/50 text-center md:text-left max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             <p class="text-outline text-xs font-medium tracking-wide">© 2026 BARAKA BNB. ALL RIGHTS RESERVED.</p>
             <p class="text-outline text-xs font-medium tracking-wide">Built by Karuri</p>
         </div>
