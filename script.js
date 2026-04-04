@@ -141,4 +141,60 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ===== Scroll Spy: Active Nav Link =====
+    const sections = document.querySelectorAll('section[id]');
+    const desktopNavLinks = document.querySelectorAll('.nav-link[data-nav-link]');
+    const mobileNavLinks = document.querySelectorAll('.mobile-link[data-mobile-link]');
+
+    function setActiveNav(sectionId) {
+        // Desktop nav
+        desktopNavLinks.forEach(link => {
+            const linkTarget = link.getAttribute('data-nav-link');
+            if (linkTarget === sectionId) {
+                link.classList.remove('text-secondary', 'font-medium', 'border-transparent');
+                link.classList.add('text-primary', 'font-semibold', 'border-primary');
+            } else {
+                link.classList.remove('text-primary', 'font-semibold', 'border-primary');
+                link.classList.add('text-secondary', 'font-medium', 'border-transparent');
+            }
+        });
+
+        // Mobile nav — map section ids to mobile link data attributes
+        mobileNavLinks.forEach(link => {
+            const linkTarget = link.getAttribute('data-mobile-link');
+            // Match: reviews/amenities sections don't have mobile links, 
+            // so map them to the closest relevant link
+            let matchId = sectionId;
+            if (sectionId === 'amenities') matchId = 'properties';
+            if (sectionId === 'reviews') matchId = 'activities';
+
+            if (linkTarget === matchId) {
+                link.classList.remove('text-secondary');
+                link.classList.add('text-primary');
+            } else {
+                link.classList.remove('text-primary');
+                link.classList.add('text-secondary');
+            }
+        });
+    }
+
+    // Use IntersectionObserver for scroll spy
+    if (sections.length > 0) {
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -60% 0px', // trigger when section is roughly in upper-middle of viewport
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setActiveNav(entry.target.id);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+    }
+
 });

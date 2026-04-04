@@ -128,13 +128,13 @@
                 BARAKA AirBnB
             </div>
             <div class="hidden md:flex items-center gap-8">
-                <a class="text-primary font-semibold border-b-2 border-primary pb-1 text-sm uppercase tracking-wider"
+                <a data-nav-link="home" class="nav-link text-primary font-semibold border-b-2 border-primary pb-1 text-sm uppercase tracking-wider transition-colors duration-300"
                     href="#home">Home</a>
-                <a class="text-secondary font-medium hover:text-primary transition-colors duration-300 text-sm uppercase tracking-wider"
+                <a data-nav-link="properties" class="nav-link text-secondary font-medium pb-1 border-b-2 border-transparent text-sm uppercase tracking-wider transition-colors duration-300 hover:text-primary"
                     href="#properties">Properties</a>
-                <a class="text-secondary font-medium hover:text-primary transition-colors duration-300 text-sm uppercase tracking-wider"
+                <a data-nav-link="amenities" class="nav-link text-secondary font-medium pb-1 border-b-2 border-transparent text-sm uppercase tracking-wider transition-colors duration-300 hover:text-primary"
                     href="#amenities">Amenities</a>
-                <a class="text-secondary font-medium hover:text-primary transition-colors duration-300 text-sm uppercase tracking-wider"
+                <a data-nav-link="activities" class="nav-link text-secondary font-medium pb-1 border-b-2 border-transparent text-sm uppercase tracking-wider transition-colors duration-300 hover:text-primary"
                     href="#activities">Activities</a>
             </div>
             <div class="flex items-center gap-4">
@@ -1048,19 +1048,19 @@
     <!-- Mobile Nav Bottom -->
     <div
         class="md:hidden fixed bottom-6 left-6 right-6 z-50 bg-white/95 backdrop-blur-md border border-surface-variant rounded-xl px-8 py-4 flex justify-between items-center shadow-2xl">
-        <a href="#home" class="flex flex-col items-center text-primary">
+        <a href="#home" data-mobile-link="home" class="mobile-link flex flex-col items-center text-primary transition-colors duration-300">
             <span class="material-symbols-outlined">home</span>
             <span class="text-[10px] font-bold mt-1 uppercase">Home</span>
         </a>
-        <a href="#properties" class="flex flex-col items-center text-secondary">
+        <a href="#properties" data-mobile-link="properties" class="mobile-link flex flex-col items-center text-secondary transition-colors duration-300">
             <span class="material-symbols-outlined">apartment</span>
             <span class="text-[10px] font-bold mt-1 uppercase">Properties</span>
         </a>
-        <a href="#activities" class="flex flex-col items-center text-secondary">
+        <a href="#activities" data-mobile-link="activities" class="mobile-link flex flex-col items-center text-secondary transition-colors duration-300">
             <span class="material-symbols-outlined">tour</span>
             <span class="text-[10px] font-bold mt-1 uppercase">Tour</span>
         </a>
-        <a href="#book" class="flex flex-col items-center text-secondary">
+        <a href="#book" data-mobile-link="book" class="mobile-link flex flex-col items-center text-secondary transition-colors duration-300">
             <span class="material-symbols-outlined">calendar_month</span>
             <span class="text-[10px] font-bold mt-1 uppercase">Book</span>
         </a>
