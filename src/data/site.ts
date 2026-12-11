@@ -31,6 +31,8 @@ export const BUSINESS = {
   responseRate: '100%',
   hostingYears: 2,
   landmark: 'near ACK Town Church',
+  // Exact pin for Baraka Homes, shared from Google Maps
+  mapsUrl: 'https://maps.app.goo.gl/wpEsE5yLDRGe1Gtn9',
 }
 
 export type HomeId = 'cozy' | 'luxury'
@@ -281,7 +283,7 @@ export const FAQ = [
   },
   {
     q: 'Where exactly are the homes?',
-    a: `In Sagana town, ${BUSINESS.landmark}, within walking distance of shops and restaurants and just off the highway. Exact directions are shared once your booking is confirmed.`,
+    a: `In Sagana town, ${BUSINESS.landmark}, within walking distance of shops and restaurants and just off the highway. The exact pin is in the Location section above; open it in Google Maps for turn-by-turn directions.`,
   },
   {
     q: 'What is the cancellation policy?',
