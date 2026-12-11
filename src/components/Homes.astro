@@ -1,0 +1,281 @@
+---
+import { Image, getImage } from 'astro:assets'
+import { Star, Heart, ChevronLeft, ChevronRight, Check, MessageCircle, ExternalLink, Expand } from '@lucide/astro'
+import { HOMES, BUSINESS } from '../data/site'
+import { whatsappLink } from '../scripts/whatsapp'
+
+// Larger versions for the full-screen viewer
+const homes = await Promise.all(
+  HOMES.map(async (home) => ({
+    ...home,
+    photos: await Promise.all(
+      home.photos.map(async (p) => ({
+        ...p,
+        full: (await getImage({ src: p.src, width: 1100, format: 'webp', quality: 78 })).src,
+      })),
+    ),
+  })),
+)
+---
+
+<section id="homes" class="py-20 md:py-28">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="eyebrow">The homes</p>
+      <h2 class="section-title mt-3">Two homes, one warm welcome</h2>
+      <p class="mt-4 text-lg text-muted">
+        Each home is a private, self-contained one-bedroom house for up to two guests. Travelling as four? Book both for
+        the same dates.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-2">
+      {
+        homes.map((home) => (
+          <article class="card flex flex-col overflow-hidden" aria-labelledby={`home-${home.id}`}>
+            {/* Swipeable gallery */}
+            <div class="gallery relative" data-gallery={home.id}>
+              <ul
+                class="gallery-track no-scrollbar flex snap-x snap-mandatory overflow-x-auto"
+                aria-label={`Photos of ${home.name}`}
+              >
+                {home.photos.map((p, i) => (
+                  <li class="relative w-full shrink-0 snap-center">
+                    <button
+                      type="button"
+                      class="gallery-open block w-full"
+                      data-full={p.full}
+                      data-alt={p.alt}
+                      data-caption={`${home.name} · ${p.caption}`}
+                      data-index={i}
+                      aria-label={`View ${p.caption} full screen`}
+                    >
+                      <Image
+                        src={p.src}
+                        alt={p.alt}
+                        widths={[400, 640, 900]}
+                        sizes="(min-width: 1024px) 560px, 100vw"
+                        class="aspect-[4/3] w-full object-cover sm:aspect-[16/11]"
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                      />
+                    </button>
+                    <span class="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                      {p.caption}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
+                {home.guestFavourite ? (
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink shadow">
+                    <Heart class="size-3.5 fill-clay text-clay" aria-hidden="true" /> Guest favourite
+                  </span>
+                ) : (
+                  <span />
+                )}
+                <span class="gallery-count rounded-full bg-black/55 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+                  1 / {home.photos.length}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                class="gallery-prev absolute left-3 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow hover:bg-white sm:grid"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft class="size-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                class="gallery-next absolute right-3 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-ink shadow hover:bg-white sm:grid"
+                aria-label="Next photo"
+              >
+                <ChevronRight class="size-5" aria-hidden="true" />
+              </button>
+              <span class="pointer-events-none absolute bottom-3 right-3 hidden items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-xs text-white sm:inline-flex">
+                <Expand class="size-3.5" aria-hidden="true" /> Tap to enlarge
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6 sm:p-8">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm font-medium text-clay">{home.tagline}</p>
+                  <h3 id={`home-${home.id}`} class="mt-1 text-3xl text-forest">
+                    Baraka {home.name}
+                  </h3>
+                </div>
+                <a
+                  href={`${home.airbnb}/reviews`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 rounded-full bg-sand px-3 py-1.5 text-sm hover:bg-sand-dark"
+                >
+                  <Star class="size-4 fill-gold text-gold" aria-hidden="true" />
+                  <strong>{home.rating.toFixed(2)}</strong>
+                  <span class="text-muted">({home.reviewCount})</span>
+                </a>
+              </div>
+
+              <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
+                {home.facts.map((f, i) => (
+                  <li class="flex items-center gap-3">
+                    {i > 0 && <span aria-hidden="true">·</span>}
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <p class="mt-4 leading-relaxed text-ink/85">{home.blurb}</p>
+
+              <ul class="mt-5 grid grid-cols-2 gap-2 text-sm">
+                {home.features.map((f) => (
+                  <li class="flex items-center gap-2">
+                    <Check class="size-4 shrink-0 text-forest" aria-hidden="true" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-auto pt-7">
+                <div class="flex items-end justify-between gap-4 border-t border-line pt-5">
+                  <p>
+                    <span class="font-display text-3xl font-semibold text-forest">
+                      {BUSINESS.currency} {home.price.toLocaleString('en-KE')}
+                    </span>
+                    <span class="text-muted"> / night</span>
+                  </p>
+                  <a
+                    href={home.airbnb}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-sm font-medium text-forest underline-offset-4 hover:underline"
+                  >
+                    View on Airbnb <ExternalLink class="size-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                  <a href={`#book`} data-pick-home={home.id} class="btn-primary">
+                    Check dates
+                  </a>
+                  <a
+                    href={whatsappLink(`Hi Rosaline, I'd like to book Baraka ${home.name} in Sagana. Is it available on …?`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-whatsapp"
+                  >
+                    <MessageCircle class="size-5" aria-hidden="true" /> WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Full-screen photo viewer shared by both galleries -->
+<dialog
+  id="lightbox"
+  class="m-0 h-dvh max-h-none w-screen max-w-none bg-black/95 p-0 text-white backdrop:bg-black/80"
+  aria-label="Photo viewer"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between p-4">
+      <p id="lightbox-caption" class="text-sm text-white/80"></p>
+      <button
+        id="lightbox-close"
+        type="button"
+        class="grid size-11 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+        aria-label="Close photo viewer">✕</button
+      >
+    </div>
+    <div class="relative flex flex-1 items-center justify-center px-4 pb-6">
+      <img id="lightbox-img" alt="" class="max-h-full max-w-full rounded-lg object-contain" />
+      <button
+        id="lightbox-prev"
+        type="button"
+        class="absolute left-3 grid size-12 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+        aria-label="Previous photo"
+      >
+        <ChevronLeft class="size-6" aria-hidden="true" />
+      </button>
+      <button
+        id="lightbox-next"
+        type="button"
+        class="absolute right-3 grid size-12 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+        aria-label="Next photo"
+      >
+        <ChevronRight class="size-6" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // ---- Swipeable galleries: arrows + counter ----
+  document.querySelectorAll<HTMLElement>('.gallery').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('.gallery-track')!
+    const count = gallery.querySelector<HTMLElement>('.gallery-count')!
+    const total = track.children.length
+    const current = () => Math.round(track.scrollLeft / track.clientWidth)
+    const go = (i: number) =>
+      track.scrollTo({ left: ((i + total) % total) * track.clientWidth, behavior: 'smooth' })
+
+    gallery.querySelector('.gallery-prev')?.addEventListener('click', () => go(current() - 1))
+    gallery.querySelector('.gallery-next')?.addEventListener('click', () => go(current() + 1))
+
+    let frame = 0
+    track.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(frame)
+        frame = requestAnimationFrame(() => (count.textContent = `${current() + 1} / ${total}`))
+      },
+      { passive: true },
+    )
+  })
+
+  // ---- Full-screen viewer ----
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement
+  const img = document.getElementById('lightbox-img') as HTMLImageElement
+  const caption = document.getElementById('lightbox-caption')!
+  let photos: HTMLElement[] = []
+  let index = 0
+
+  const show = (i: number) => {
+    index = (i + photos.length) % photos.length
+    const p = photos[index]
+    img.src = p.dataset.full!
+    img.alt = p.dataset.alt || ''
+    caption.textContent = `${p.dataset.caption}  ·  ${index + 1} / ${photos.length}`
+  }
+
+  document.querySelectorAll<HTMLElement>('.gallery-open').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      photos = [...btn.closest('.gallery')!.querySelectorAll<HTMLElement>('.gallery-open')]
+      show(Number(btn.dataset.index))
+      dialog.showModal()
+    })
+  })
+
+  document.getElementById('lightbox-prev')!.addEventListener('click', () => show(index - 1))
+  document.getElementById('lightbox-next')!.addEventListener('click', () => show(index + 1))
+  document.getElementById('lightbox-close')!.addEventListener('click', () => dialog.close())
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close())
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1)
+    if (e.key === 'ArrowRight') show(index + 1)
+  })
+
+  // Swipe in the viewer
+  let startX = 0
+  img.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true })
+  img.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1))
+  })
+</script>

@@ -1,0 +1,22 @@
+{
+  "name": "baraka-homes",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/vercel": "^12.0.1",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@lucide/astro": "^1.90.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}

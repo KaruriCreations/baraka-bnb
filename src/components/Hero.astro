@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets'
+import { Star, BadgeCheck, MessageCircle, ArrowRight } from '@lucide/astro'
+import { BUSINESS, HERO_PHOTOS, HOMES } from '../data/site'
+import { whatsappLink } from '../scripts/whatsapp'
+
+const from = Math.min(...HOMES.map((h) => h.price)).toLocaleString('en-KE')
+const waHref = whatsappLink(`Hi Rosaline, I found Baraka Homes online and would like to book a stay in Sagana.`)
+---
+
+<section id="top" class="relative overflow-hidden pt-24 pb-16 md:pt-32 md:pb-24">
+  <!-- soft background shapes -->
+  <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-sand/80 blur-3xl"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -left-32 bottom-0 size-[22rem] rounded-full bg-forest-100/70 blur-3xl"></div>
+
+  <div class="container-page relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">{BUSINESS.place} · {BUSINESS.region.replace(', Kenya', '')}</p>
+      <h1 class="mt-4 text-[2.6rem] leading-[1.05] text-forest sm:text-6xl lg:text-[4.25rem]">
+        Your peaceful stay in <em class="font-normal text-clay">Sagana</em>
+      </h1>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+        Two calm, spotless one-bedroom homes in the heart of Sagana town, minutes from the white-water rapids. Hosted
+        by Rosaline, a Superhost who replies {BUSINESS.responseTime}.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+        <a
+          href={HOMES[0].airbnb}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 font-medium text-ink shadow-[var(--shadow-soft)] hover:border-forest/40"
+        >
+          <Star class="size-4 fill-gold text-gold" aria-hidden="true" />
+          <strong>{BUSINESS.rating.toFixed(2)}</strong>
+          <span class="text-muted">· {BUSINESS.reviewCount} reviews on Airbnb</span>
+        </a>
+        <span class="inline-flex items-center gap-1.5 font-medium text-forest">
+          <BadgeCheck class="size-4.5" aria-hidden="true" /> Superhost
+        </span>
+        <span class="text-muted">from <strong class="text-ink">{BUSINESS.currency} {from}</strong> / night</span>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <MessageCircle class="size-5" aria-hidden="true" /> Book on WhatsApp
+        </a>
+        <a href="#homes" class="btn-outline">See the homes <ArrowRight class="size-4" aria-hidden="true" /></a>
+      </div>
+    </div>
+
+    <!-- Photo mosaic: the photos are portrait, so they sit side by side rather than stretched wide -->
+    <div class="relative grid grid-cols-[1.25fr_1fr] gap-3 sm:gap-4">
+      <div class="row-span-2 overflow-hidden rounded-[1.75rem] shadow-[var(--shadow-lift)]">
+        <Image
+          src={HERO_PHOTOS.main}
+          alt="Living room at Peaceful Cozy with a grey corner sofa and orange cushions"
+          widths={[360, 540, 720]}
+          sizes="(min-width: 1024px) 300px, 55vw"
+          class="h-full max-h-[34rem] w-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-soft)]">
+        <Image
+          src={HERO_PHOTOS.top}
+          alt="Bedroom with a queen bed and red headboard"
+          widths={[280, 420, 560]}
+          sizes="(min-width: 1024px) 240px, 42vw"
+          class="aspect-[4/5] w-full object-cover"
+          loading="eager"
+        />
+      </div>
+      <div class="overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-soft)]">
+        <Image
+          src={HERO_PHOTOS.bottom}
+          alt="Lounge at Peaceful Luxury with woven baskets on the wall"
+          widths={[280, 420, 560]}
+          sizes="(min-width: 1024px) 240px, 42vw"
+          class="aspect-[4/5] w-full object-cover"
+          loading="eager"
+        />
+      </div>
+
+      <div
+        class="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-[var(--shadow-lift)] backdrop-blur sm:left-6"
+      >
+        <span class="grid size-10 place-items-center rounded-full bg-clay-100 font-display text-lg font-semibold text-clay">R</span>
+        <span class="text-sm leading-tight">
+          <span class="block font-semibold text-ink">Hosted by Rosaline</span>
+          <span class="text-muted">{BUSINESS.responseRate} response rate · {BUSINESS.hostingYears} years hosting</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+---
+import { MapPin, Navigation, Sparkles } from '@lucide/astro'
+import { ACTIVITIES, BUSINESS } from '../data/site'
+
+const img = (base: string, w: number) => `${base}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 0.66)}&q=70`
+const directions = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`
+const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent('Sagana, Kirinyaga, Kenya')}&z=14&output=embed`
+---
+
+<section id="explore" class="bg-sand py-20 md:py-28">
+  <div class="container-page">
+    <div class="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-end">
+      <div>
+        <p class="eyebrow">Explore Sagana</p>
+        <h2 class="section-title mt-3">Rapids, rivers and good food, close by</h2>
+      </div>
+      <p class="text-lg text-muted">
+        Sagana is one of Kenya’s best spots for white-water adventure. From the homes it is a short drive to rafting on the Tana, waterfalls and
+        riverside camps, and a short walk to the shops and restaurants in town.
+      </p>
+    </div>
+
+    <!-- Swipe sideways on phones, grid on larger screens -->
+    <ul class="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+      {
+        ACTIVITIES.map((a, i) => (
+          <li class="card group flex w-[82%] shrink-0 snap-start flex-col overflow-hidden sm:w-auto">
+            <div class="relative overflow-hidden">
+              <img
+                src={img(a.photo, 640)}
+                srcset={`${img(a.photo, 420)} 420w, ${img(a.photo, 640)} 640w, ${img(a.photo, 900)} 900w`}
+                sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                alt={a.alt}
+                width="640"
+                height="422"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-ink shadow">
+                {i === 0 ? <Sparkles class="size-3.5 text-clay" aria-hidden="true" /> : <MapPin class="size-3.5 text-clay" aria-hidden="true" />}
+                {a.distance}
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-xs font-semibold uppercase tracking-wider text-clay">{a.tag}</p>
+              <h3 class="mt-1.5 text-xl text-forest">{a.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{a.text}</p>
+              {a.directions && (
+                <a
+                  href={directions(a.directions)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-forest underline-offset-4 hover:underline"
+                >
+                  <Navigation class="size-4" aria-hidden="true" /> Get directions
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Map loads only when asked, so it doesn't slow the page down -->
+    <div class="card mt-10 overflow-hidden">
+      <div class="grid md:grid-cols-[1fr_1.6fr]">
+        <div class="p-6 sm:p-8">
+          <p class="eyebrow">Location</p>
+          <h3 class="mt-2 text-2xl text-forest">In Sagana town</h3>
+          <p class="mt-3 text-muted">
+            Both homes are in Sagana town, Kirinyaga County, near ACK Town Church and close to Maguna supermarket
+            and the highway. Exact directions are sent when your booking is confirmed.
+          </p>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Sagana, Kirinyaga County, Kenya')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline mt-6"
+          >
+            <MapPin class="size-4" aria-hidden="true" /> Open in Google Maps
+          </a>
+        </div>
+        <div class="relative min-h-72 bg-sand-dark">
+          <button
+            id="map-load"
+            type="button"
+            class="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_center,rgba(31,61,43,0.08),transparent_70%)] text-forest"
+            data-src={mapEmbed}
+          >
+            <span class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold shadow-[var(--shadow-soft)]">
+              <MapPin class="size-5 text-clay" aria-hidden="true" /> Show map of Sagana
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('map-load') as HTMLButtonElement
+  btn.addEventListener('click', () => {
+    const iframe = document.createElement('iframe')
+    iframe.src = btn.dataset.src!
+    iframe.title = 'Map of Sagana town'
+    iframe.loading = 'lazy'
+    iframe.referrerPolicy = 'no-referrer-when-downgrade'
+    iframe.className = 'absolute inset-0 h-full w-full border-0'
+    btn.replaceWith(iframe)
+  })
+</script>

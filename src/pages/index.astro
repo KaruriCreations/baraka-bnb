@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro'
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import Highlights from '../components/Highlights.astro'
+import Homes from '../components/Homes.astro'
+import Amenities from '../components/Amenities.astro'
+import Reviews from '../components/Reviews.astro'
+import Explore from '../components/Explore.astro'
+import Booking from '../components/Booking.astro'
+import FAQ from '../components/FAQ.astro'
+import Footer from '../components/Footer.astro'
+import { BUSINESS } from '../data/site'
+---
+
+<Base
+  title="Baraka Homes Sagana: Peaceful 1-Bedroom Stays from KSh 2,999"
+  description={`Two calm, spotless one-bedroom homes in Sagana town, minutes from the white-water rapids. Superhost, ${BUSINESS.rating} ★ from ${BUSINESS.reviewCount} Airbnb reviews. Fast Wi-Fi, secure parking, self check-in. Book on WhatsApp.`}
+>
+  <Header />
+  <main>
+    <Hero />
+    <Highlights />
+    <Homes />
+    <Amenities />
+    <Reviews />
+    <Explore />
+    <Booking />
+    <FAQ />
+  </main>
+  <Footer />
+</Base>
