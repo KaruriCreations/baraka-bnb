@@ -70,15 +70,10 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent('Sagana, Ki
           <h3 class="mt-2 text-2xl text-forest">In Sagana town</h3>
           <p class="mt-3 text-muted">
             Both homes are in Sagana town, Kirinyaga County, near ACK Town Church and close to Maguna supermarket
-            and the highway. Exact directions are sent when your booking is confirmed.
+            and the highway. Tap below for the exact pin and directions.
           </p>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Sagana, Kirinyaga County, Kenya')}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-outline mt-6"
-          >
-            <MapPin class="size-4" aria-hidden="true" /> Open in Google Maps
+          <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn-primary mt-6">
+            <Navigation class="size-4" aria-hidden="true" /> Directions to Baraka Homes
           </a>
         </div>
         <div class="relative min-h-72 bg-sand-dark">
