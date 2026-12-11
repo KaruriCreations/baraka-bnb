@@ -4,7 +4,8 @@ import { ACTIVITIES, BUSINESS } from '../data/site'
 
 const img = (base: string, w: number) => `${base}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 0.66)}&q=70`
 const directions = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`
-const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent('Sagana, Kirinyaga, Kenya')}&z=14&output=embed`
+// The homes are listed on Google Maps by name, so the embed shows their own pin
+const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent('Baraka Homes Airbnb Sagana')}&z=16&output=embed`
 ---
 
 <section id="explore" class="bg-sand py-20 md:py-28">
@@ -84,7 +85,7 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent('Sagana, Ki
             data-src={mapEmbed}
           >
             <span class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-semibold shadow-[var(--shadow-soft)]">
-              <MapPin class="size-5 text-clay" aria-hidden="true" /> Show map of Sagana
+              <MapPin class="size-5 text-clay" aria-hidden="true" /> Show Baraka Homes on the map
             </span>
           </button>
         </div>
@@ -98,7 +99,7 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent('Sagana, Ki
   btn.addEventListener('click', () => {
     const iframe = document.createElement('iframe')
     iframe.src = btn.dataset.src!
-    iframe.title = 'Map of Sagana town'
+    iframe.title = 'Map showing Baraka Homes in Sagana'
     iframe.loading = 'lazy'
     iframe.referrerPolicy = 'no-referrer-when-downgrade'
     iframe.className = 'absolute inset-0 h-full w-full border-0'
