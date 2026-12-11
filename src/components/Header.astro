@@ -1,0 +1,92 @@
+---
+import { Menu, X } from '@lucide/astro'
+import { BUSINESS } from '../data/site'
+
+const links = [
+  { href: '#homes', label: 'The homes' },
+  { href: '#amenities', label: 'Amenities' },
+  { href: '#reviews', label: 'Reviews' },
+  { href: '#explore', label: 'Explore Sagana' },
+  { href: '#faq', label: 'FAQ' },
+]
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 data-[scrolled=true]:border-b data-[scrolled=true]:border-line data-[scrolled=true]:bg-cream/90 data-[scrolled=true]:shadow-[var(--shadow-soft)] data-[scrolled=true]:backdrop-blur-md"
+  data-scrolled="false"
+>
+  <div class="container-page flex h-16 items-center justify-between gap-4 md:h-20">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="grid size-9 place-items-center rounded-full bg-forest font-display text-lg font-semibold text-cream" aria-hidden="true">B</span>
+      <span class="leading-tight">
+        <span class="block font-display text-lg font-semibold text-forest">{BUSINESS.name}</span>
+        <span class="block text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted">{BUSINESS.place}</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} class="text-sm font-medium text-ink/80 transition-colors hover:text-forest">
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="#book" class="btn-primary hidden min-h-11 px-5 text-sm sm:inline-flex">Check availability</a>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="grid size-11 place-items-center rounded-full border border-line bg-white/70 text-forest lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <Menu class="menu-open size-5" aria-hidden="true" />
+        <X class="menu-close hidden size-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-cream/95 backdrop-blur-md lg:hidden">
+    <nav class="container-page flex flex-col py-3" aria-label="Mobile">
+      {
+        links.map((l) => (
+          <a href={l.href} class="mobile-link rounded-xl px-3 py-3.5 text-base font-medium text-ink hover:bg-sand">
+            {l.label}
+          </a>
+        ))
+      }
+      <a href="#book" class="mobile-link btn-primary mt-2">Check availability</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!
+  const toggle = document.getElementById('menu-toggle')!
+  const menu = document.getElementById('mobile-menu')!
+
+  // Solid background once the page is scrolled past the hero top
+  const onScroll = () => {
+    header.dataset.scrolled = String(window.scrollY > 24 || !menu.classList.contains('hidden'))
+  }
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+
+  const setOpen = (open: boolean) => {
+    menu.classList.toggle('hidden', !open)
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+    toggle.querySelector('.menu-open')!.classList.toggle('hidden', open)
+    toggle.querySelector('.menu-close')!.classList.toggle('hidden', !open)
+    onScroll()
+  }
+
+  toggle.addEventListener('click', () => setOpen(menu.classList.contains('hidden')))
+  menu.querySelectorAll('.mobile-link').forEach((a) => a.addEventListener('click', () => setOpen(false)))
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false))
+</script>

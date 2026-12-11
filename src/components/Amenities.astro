@@ -1,0 +1,51 @@
+---
+import {
+  Wifi, ShieldCheck, Car, KeyRound, Snowflake, CookingPot, Tv, Sun, BedDouble, ShowerHead, PawPrint, Laptop,
+} from '@lucide/astro'
+import { AMENITIES } from '../data/site'
+
+const ICONS = {
+  wifi: Wifi,
+  shield: ShieldCheck,
+  car: Car,
+  key: KeyRound,
+  snowflake: Snowflake,
+  cooking: CookingPot,
+  tv: Tv,
+  sun: Sun,
+  bed: BedDouble,
+  shower: ShowerHead,
+  paw: PawPrint,
+  laptop: Laptop,
+} as const
+---
+
+<section id="amenities" class="bg-forest py-20 text-cream md:py-28">
+  <div class="container-page">
+    <div class="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-end">
+      <div>
+        <p class="eyebrow text-[#f0b08f]">Amenities</p>
+        <h2 class="mt-3 text-3xl leading-tight sm:text-4xl md:text-[2.75rem]">Everything you need, nothing you don’t</h2>
+      </div>
+      <p class="text-lg text-cream/75">
+        Both homes come ready for a comfortable stay, whether you are here for a weekend of rafting, a work trip or a
+        quiet week away.
+      </p>
+    </div>
+
+    <ul class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] bg-white/10 md:mt-12 lg:grid-cols-4">
+      {
+        AMENITIES.map((a) => {
+          const Icon = ICONS[a.icon as keyof typeof ICONS]
+          return (
+            <li class="bg-forest p-4 transition-colors hover:bg-forest-700 sm:p-6">
+              <Icon class="size-6 text-[#f0b08f] sm:size-7" aria-hidden="true" />
+              <h3 class="mt-3 font-sans text-sm font-semibold tracking-normal sm:mt-4 sm:text-base">{a.title}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-cream/70 sm:mt-1.5 sm:text-sm">{a.text}</p>
+            </li>
+          )
+        })
+      }
+    </ul>
+  </div>
+</section>

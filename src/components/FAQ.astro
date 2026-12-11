@@ -1,0 +1,41 @@
+---
+import { Plus } from '@lucide/astro'
+import { FAQ, BUSINESS } from '../data/site'
+import { whatsappLink } from '../scripts/whatsapp'
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}
+---
+
+<section id="faq" class="bg-sand py-20 md:py-28">
+  <div class="container-page grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="section-title mt-3">Good to know</h2>
+      <p class="mt-4 text-muted">
+        Can’t find your answer? Rosaline replies {BUSINESS.responseTime}.
+      </p>
+      <a href={whatsappLink('Hi Rosaline, I have a question about Baraka Homes.')} target="_blank" rel="noopener noreferrer" class="btn-outline mt-6">
+        Ask on WhatsApp
+      </a>
+    </div>
+
+    <div class="divide-y divide-line rounded-[var(--radius-card)] border border-line bg-white">
+      {
+        FAQ.map((f) => (
+          <details class="group px-5 sm:px-6">
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <Plus class="size-5 shrink-0 text-forest transition-transform group-open:rotate-45" aria-hidden="true" />
+            </summary>
+            <p class="pb-5 leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+</section>
